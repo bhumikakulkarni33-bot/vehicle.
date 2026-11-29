@@ -1,19 +1,18 @@
+vehicle_no = input("Enter vehicle number: ")
 vehicle = input("Enter vehicle type: ").lower()
-hours = int(input("Enter parking duration in hours: "))
+hours = int(input("Enter parking hours: "))
 
-if vehicle == "two-wheeler":
-    rate = 20
-elif vehicle == "four-wheeler":
-    rate = 50
-elif vehicle == "heavy vehicle":
-    rate = 100
-else:
-    rate = 0
+rates = {
+    "two-wheeler": 20,
+    "four-wheeler": 50,
+    "heavy vehicle": 100
+}
 
-if rate == 0:
-    print("Invalid vehicle type")
-else:
-    fee = rate * hours
+if vehicle in rates and hours >= 0:
+    fee = rates[vehicle] * hours
+    print("Vehicle Number:", vehicle_no)
     print("Vehicle Type:", vehicle)
-    print("Parking Duration:", hours)
-    print("Total Parking Fee: Rs.", fee)
+    print("Duration:", hours)
+    print("Total Fee:", fee)
+else:
+    print("Invalid input")
